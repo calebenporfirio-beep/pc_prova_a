@@ -1,4 +1,174 @@
-body{
-    background-image: url(../assets/fundo_gp_1.jpg);
-    background-size: cover;
+
+body {
+    background: linear-gradient(135deg, #111111, #252525, #111111);
+    background-attachment: fixed;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    padding-top: 70px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    background-color: #111111 !important;
+    border-bottom: 3px solid #e10600;
+}
+
+.navbar-brand img {
+    object-fit: contain;
+    max-height: 45px;
+}
+
+.nav-link {
+    color: #ffffff !important;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #e10600 !important;
+}
+
+.btn-danger {
+    background-color: #e10600;
+    border-color: #e10600;
+}
+
+.btn-danger:hover {
+    background-color: #b30500;
+    border-color: #b30500;
+}
+
+.carousel {
+    border-bottom: 4px solid #e10600;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.carousel img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+}
+
+h2 {
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-left: 6px solid #e10600;
+    padding-left: 15px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: #1c1c1c;
+    color: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #e10600;
+    box-shadow: 0 5px 18px rgba(225, 6, 0, 0.3);
+}
+
+.card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #e10600;
+    font-weight: bold;
+}
+
+.card-text {
+    color: #dddddd;
+}
+
+#equipes .rounded {
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    transition: 0.3s;
+}
+
+#equipes .rounded:hover {
+    transform: scale(1.03);
+    border-color: #ffffff;
+}
+
+.nav-tabs {
+    border-bottom: 2px solid #e10600;
+}
+
+.nav-tabs .nav-link {
+    color: #ffffff !important;
+    background-color: #222222;
+    border: none;
+}
+
+.nav-tabs .nav-link.active {
+    color: #ffffff !important;
+    background-color: #e10600;
+}
+
+.tab-content {
+    background-color: #1c1c1c !important;
+    color: #222222;
+    border-radius: 0 0 8px 8px;
+}
+
+.tab-content h4 {
+    color: #e10600;
+    font-weight: bold;
+}
+
+.tab-content p {
+    color: #333333;
+}
+
+.offcanvas {
+    background-color: #151515 !important;
+}
+
+.form-control {
+    background-color: #eeeeee;
+}
+
+footer {
+    border-top: 4px solid #e10600;
+    margin-top: 40px;
+}
+
+footer p {
+    color: #ffffff;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+@media (max-width: 768px) {
+    .carousel img {
+        height: 250px;
+    }
+
+    .navbar-brand img {
+        max-width: 120px;
+    }
+
+    #equipes .rounded {
+        min-height: 110px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
 }
