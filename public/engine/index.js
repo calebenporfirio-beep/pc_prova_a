@@ -1,43 +1,40 @@
 
+
 async function initializeLogin() {
     const email = document.getElementById('emailLogin').value.trim();
     const senha = document.getElementById('senhaLogin').value;
 
     if (email === "" || senha === "") {
-        alert("Preencha o e-mail e a senha para entrar no F1 Fans Club.");
+        alert("Preencha o e-mail e a senha!");
         return;
     }
 
     try {
         const response = await fetch('./engine/users.json');
-
-        if (!response.ok) {
-            throw new Error("Não foi possível carregar os usuários.");
-        }
-
         const users = await response.json();
 
-        const userValided = users.find(u =>
-            u.email === email &&
+        const usuariosCadastrados = JSON.parse(localStorage.getItem("usuariosCadastrados")) || [];
+
+        const todosUsuarios = [...users, ...usuariosCadastrados];
+
+        const usuarioEncontrado = todosUsuarios.find(u =>
+            u.email.toLowerCase() === email.toLowerCase() &&
             u.senha === senha
         );
 
-        if (userValided) {
-            localStorage.setItem("usuarioAtual", JSON.stringify(userValided));
+        if (usuarioEncontrado) {
+            localStorage.setItem("usuarioAtual", JSON.stringify(usuarioEncontrado));
 
-            alert("Login realizado com sucesso! Bem-vindo ao F1 Fans Club.");
+            alert("Login realizado com sucesso!");
 
-            setTimeout(() => {
-                window.location.href = './dashboard.html';
-            }, 1500);
-
+            window.location.href = './dashboard.html';
         } else {
-            alert("E-mail ou senha incorretos. Verifique seus dados e tente novamente.");
+            alert("E-mail ou senha incorretos!");
         }
 
     } catch (e) {
         console.error(e);
-        alert("Erro ao realizar login. Tente novamente mais tarde.");
+        alert("Erro ao realizar login: " + e.message);
     }
 }
 
@@ -110,4 +107,50 @@ async function storageUsersInfo() {
     document.getElementById("login-extrato").innerHTML = extrato;
     document.getElementById("login-menu").innerHTML = extrato;
     document.getElementById("conta").innerHTML = pontos + saldo;
+}
+
+function cadastrarUsuario() {
+    const nome = document.getElementById("novoNome").value.trim();
+    const email = document.getElementById("novoEmail").value.trim();
+    const senha = document.getElementById("novaSenha").value;
+
+    if (nome === "" || email === "" || senha === "") {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    if (senha.length < 6) {
+        alert("A senha precisa ter pelo menos 6 caracteres!");
+        return;
+    }
+
+    let usuarios = JSON.parse(localStorage.getItem("usuariosCadastrados")) || [];
+
+    if (usuarios.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        alert("Este e-mail já está cadastrado!");
+        return;
+    }
+
+    const novoUsuario = {
+        id: Date.now(),
+        name: nome,
+        email: email,
+        photoUrl: "",
+        senha: senha,
+        saldo: 0,
+        pontos: 0,
+        extrato: []
+    };
+
+    usuarios.push(novoUsuario);
+
+    localStorage.setItem("usuariosCadastrados", JSON.stringify(usuarios));
+
+    alert("Conta criada com sucesso! Agora você já pode fazer login.");
+
+    document.getElementById("novoNome").value = "";
+    document.getElementById("novoEmail").value = "";
+    document.getElementById("novaSenha").value = "";
+
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("cadastro")).hide();
 }

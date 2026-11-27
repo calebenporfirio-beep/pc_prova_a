@@ -4,7 +4,7 @@
         "id": 1,
         "name": "Lewis Hamilton",
         "email": "hamilton@f1fans.com",
-        "photoUrl": "",
+        "photoUrl":  "./assets/hamilton.png",
         "senha": "123456",
         "saldo": 150,
         "pontos": 2500,
@@ -30,7 +30,7 @@
         "id": 2,
         "name": "Charles Leclerc",
         "email": "leclerc@f1fans.com",
-        "photoUrl": "",
+        "photoUrl": "./assets/leclerc.png",
         "senha": "123456",
         "saldo": 200,
         "pontos": 3200,
@@ -51,7 +51,7 @@
         "id": 3,
         "name": "Max Verstappen",
         "email": "verstappen@f1fans.com",
-        "photoUrl": "",
+        "photoUrl": "./assets/verstappen.png",
         "senha": "123456",
         "saldo": 300,
         "pontos": 4500,
@@ -72,7 +72,7 @@
         "id": 4,
         "name": "Lando Norris",
         "email": "norris@f1fans.com",
-        "photoUrl": "",
+        "photoUrl": "./assets/norris.png",
         "senha": "123456",
         "saldo": 100,
         "pontos": 1800,
@@ -90,3 +90,4 @@
         ]
     }
 ]
+

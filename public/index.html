@@ -80,11 +80,47 @@
             <hr>
 
             <p class="text-center">Ainda não possui uma conta?</p>
-            <button class="btn btn-outline-light w-100" onclick="alert('Cadastro em breve!')">
+            <button class="btn btn-outline-light w-100" data-bs-toggle="modal" data-bs-target="#cadastro">
                 Cadastrar-se
             </button>
         </div>
     </div>
+
+<div class="modal fade" id="cadastro" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark text-white">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Criar conta - F1 Fans Club</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label class="form-label">Nome</label>
+                    <input type="text" class="form-control" id="novoNome">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">E-mail</label>
+                    <input type="email" class="form-control" id="novoEmail">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Senha</label>
+                    <input type="password" class="form-control" id="novaSenha">
+                </div>
+
+                <button class="btn btn-danger w-100" onclick="cadastrarUsuario()">
+                    Criar conta
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
 
     <main class="container-fluid" id="inicio">
 
